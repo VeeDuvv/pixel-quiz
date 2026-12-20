@@ -1,34 +1,33 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { getMode } from '../data/modes'
+import { useEffect, useMemo } from 'react'
+import { getMode, normalizeModeId } from '../data/modes'
 import { progressLabel } from '../lib/scoring'
 import {
-  gameRewards,
   playerAccuracy,
   rankByAccuracy,
   rankPlayers,
 } from '../lib/results'
 import { useAuthStore } from '../store/authStore'
-import { useInventoryStore } from '../store/inventoryStore'
 import { PixelCritter } from './PixelCritter'
 import { useGameStore } from '../store/gameStore'
 
 export function Results() {
   const room = useGameStore((s) => s.room)
   const selfId = useGameStore((s) => s.selfId)
+  const lastMatchReward = useGameStore((s) => s.lastMatchReward)
+  const ensureMatchReward = useGameStore((s) => s.ensureMatchReward)
   const goHome = useGameStore((s) => s.goHome)
   const beginGames = useGameStore((s) => s.beginGames)
   const user = useAuthStore((s) => s.user)
-  const awardCoins = useInventoryStore((s) => s.awardCoins)
-  const awardPoints = useInventoryStore((s) => s.awardPoints)
-  const inventory = useInventoryStore((s) => s.inventory)
-  const awarded = useRef(false)
+
+  useEffect(() => {
+    ensureMatchReward()
+  }, [ensureMatchReward, room?.code, room?.round])
 
   const isMulti = Boolean(room && !room.solo && room.players.length > 1)
   const ranking = useMemo(() => (room ? rankPlayers(room) : []), [room])
   const accuracyRanking = useMemo(() => (room ? rankByAccuracy(room) : []), [room])
   const rounds = Math.max(1, room?.round ?? 1)
   const me = room?.players.find((p) => p.id === selfId)
-  const myRank = ranking.findIndex((p) => p.id === selfId)
   const myAccuracy = me ? playerAccuracy(me, rounds) : 0
   const myAccRank = accuracyRanking.findIndex((p) => p.id === selfId)
   const above = myAccRank > 0 ? accuracyRanking[myAccRank - 1] : null
@@ -37,24 +36,16 @@ export function Results() {
       ? accuracyRanking[myAccRank + 1]
       : null
 
-  const lastReward = useMemo(() => {
-    if (!room || !me) return null
-    return gameRewards({
-      rank: myRank < 0 ? ranking.length : myRank,
-      playerCount: room.players.length,
-      correctTotal: me.correctTotal ?? 0,
-      rounds,
-      multiplayer: isMulti,
-      won: isMulti && myRank === 0,
-    })
-  }, [room, me, myRank, ranking.length, rounds, isMulti])
-
-  useEffect(() => {
-    if (!room || !user || !lastReward || awarded.current) return
-    awardCoins(lastReward.coins)
-    awardPoints(lastReward.points)
-    awarded.current = true
-  }, [room, user, lastReward, awardCoins, awardPoints])
+  const arenaSolo = Boolean(
+    room?.solo &&
+      normalizeModeId(room.modeId) === 'arena-brawl' &&
+      room.players.some((p) => p.offline),
+  )
+  const arenaWon =
+    arenaSolo &&
+    (me?.lives ?? 0) > 0 &&
+    room!.players.filter((p) => p.offline).every((p) => p.lives <= 0)
+  const arenaLost = arenaSolo && (me?.lives ?? 0) <= 0
 
   if (!room) return null
 
@@ -63,24 +54,65 @@ export function Results() {
   const second = ranking[1]
   const first = ranking[0]
   const third = ranking[2]
+  const reward = lastMatchReward
 
   return (
     <section className="screen panel-screen results">
       <header className="panel-header">
         <p className="eyebrow">{mode.title}</p>
-        <h2>{isMulti ? 'Podium finish!' : 'Match report'}</h2>
+        <h2>
+          {arenaWon
+            ? 'You win the arena!'
+            : arenaLost
+              ? 'KO — rival wins'
+              : isMulti
+                ? 'Podium finish!'
+                : 'Match report'}
+        </h2>
         <p>
-          {isMulti
-            ? `Top three take the stage. Best ${label} wins.`
-            : 'Your accuracy this run — see who sits above and below.'}
-          {user && lastReward ? ` +${lastReward.points} pts · +${lastReward.coins}c` : ''}
+          {arenaWon
+            ? `You cleared the offline ring with ${me?.progress ?? 0} damage dealt.`
+            : arenaLost
+              ? `You dropped with ${me?.progress ?? 0} damage dealt. Rematch and build that streak!`
+              : isMulti
+                ? `Top three take the stage. Best ${label} wins.`
+                : 'Your accuracy this run — see who sits above and below.'}
         </p>
-        {user ? (
-          <p className="hint results-points-total">
-            Lifetime points: <strong>{inventory?.points ?? 0}</strong>
-          </p>
-        ) : null}
       </header>
+
+      {reward ? (
+        <div className="finish-reward" aria-live="polite">
+          <p className="finish-reward-label">You earned</p>
+          <div className="finish-reward-row">
+            <span className="finish-reward-chip is-points">
+              <strong>+{reward.points}</strong> points
+            </span>
+            <span className="finish-reward-chip is-coins">
+              <strong>+{reward.coins}</strong> coins
+            </span>
+          </div>
+          {!user ? (
+            <p className="finish-reward-hint">Log in to keep points and coins on your account.</p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {arenaSolo ? (
+        <div className={`arena-result-banner ${arenaWon ? 'is-win' : arenaLost ? 'is-lose' : 'is-time'}`}>
+          <div className="arena-result-glyph" aria-hidden="true">
+            {arenaWon ? '🏆' : arenaLost ? '💀' : '⏱️'}
+          </div>
+          <div>
+            <strong>
+              {arenaWon ? 'Victory!' : arenaLost ? 'Defeated' : "Time's up"}
+            </strong>
+            <p>
+              {me?.lives ?? 0} HP left · {me?.progress ?? 0} damage ·{' '}
+              {me?.correctTotal ?? 0} correct answers
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {isMulti ? (
         <>

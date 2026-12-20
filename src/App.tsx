@@ -30,6 +30,29 @@ export default function App() {
     hydrate(user?.id ?? null)
   }, [user?.id, hydrate])
 
+  // Dev helper: ?addCoins=2000 (or one-shot local grant) so shop testing works in any tab.
+  useEffect(() => {
+    if (!user) return
+    const params = new URLSearchParams(window.location.search)
+    const fromQuery = Number(params.get('addCoins'))
+    const flagKey = `pixel-quiz-add-coins:${user.id}:2000`
+    const shouldGrantQuery = Number.isFinite(fromQuery) && fromQuery > 0
+    const shouldGrantOnce = !localStorage.getItem(flagKey)
+
+    if (shouldGrantQuery) {
+      useInventoryStore.getState().awardCoins(Math.floor(fromQuery))
+      params.delete('addCoins')
+      const qs = params.toString()
+      window.history.replaceState({}, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`)
+      return
+    }
+
+    if (shouldGrantOnce) {
+      localStorage.setItem(flagKey, '1')
+      useInventoryStore.getState().awardCoins(2000)
+    }
+  }, [user])
+
   useEffect(() => {
     const code = readJoinCodeFromLocation()
     if (!code) return

@@ -37,14 +37,17 @@ export function HostLobby() {
           ← Leave lobby
         </button>
         <p className="eyebrow">{mode.title} · scan to join</p>
-        <h2>Scan this QR</h2>
+        <h2>Code {room.code}</h2>
         <p>
           Pack: <strong>{pack.title}</strong> · Friends must be on the <strong>same Wi‑Fi</strong>,
-          then scan this with their phone camera / Join screen.
+          then scan this QR or type the code on Join.
         </p>
       </header>
 
       <div className="qr-host-block">
+        <p className="qr-room-code" aria-label="Room code">
+          {room.code}
+        </p>
         {qrUrl ? (
           <img className="qr-host-image" src={qrUrl} alt="Join QR code" />
         ) : (

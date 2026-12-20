@@ -61,7 +61,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'pixel-math',
     title: 'Math Dash',
     blurb: 'Speedy number puzzles for racing across the pier.',
-    price: 200,
+    price: 90,
     questions: [
       {
         id: 'm1',
@@ -117,7 +117,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'world-bits',
     title: 'World Bits',
     blurb: 'Geography and culture nuggets in bite-sized form.',
-    price: 250,
+    price: 112,
     questions: [
       {
         id: 'w1',
@@ -173,7 +173,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'critter-facts',
     title: 'Critter Facts',
     blurb: 'Animal questions for curious racers.',
-    price: 180,
+    price: 81,
     questions: [
       {
         id: 'c1',
@@ -229,7 +229,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'space-bits',
     title: 'Space Bits',
     blurb: 'Stars, planets, and sky puzzles.',
-    price: 300,
+    price: 135,
     questions: [
       {
         id: 's1',
@@ -285,7 +285,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'food-fest',
     title: 'Food Fest',
     blurb: 'Tasty trivia about snacks and meals.',
-    price: 160,
+    price: 72,
     questions: [
       {
         id: 'f1',
@@ -341,7 +341,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'sports-sprint',
     title: 'Sports Sprint',
     blurb: 'Quick sports questions for fast racers.',
-    price: 170,
+    price: 76,
     questions: [
       {
         id: 'sp1',
@@ -397,7 +397,7 @@ export const QUIZ_PACKS: QuizPack[] = [
     id: 'dino-dig',
     title: 'Dino Dig',
     blurb: 'Dinosaurs, fossils, and prehistoric fun.',
-    price: 190,
+    price: 86,
     questions: [
       {
         id: 'd1',

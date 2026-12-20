@@ -25,31 +25,31 @@ export function GamesHub() {
         <button type="button" className="text-btn" onClick={goHome}>
           ← Back
         </button>
-        <h2>Play hub</h2>
-        <p>Play a game you made, go solo, spin the wheel, or host friends.</p>
+        <h2>Play</h2>
+        <p>Your quizzes, solo runs, daily wheel, and hosted modes.</p>
       </header>
 
       <div className="hub-actions">
         <button type="button" className="hub-tile hub-create" onClick={beginCreatePack}>
-          <strong>Make a game</strong>
-          <span>Write your own questions, then play them in any mode.</span>
+          <strong>Create</strong>
+          <span>Build a question pack and use it in any mode.</span>
         </button>
         <button type="button" className="hub-tile hub-solo" onClick={beginSoloSetup}>
-          <strong>Solo game</strong>
-          <span>Practice alone with your pack and a game mode.</span>
+          <strong>Solo</strong>
+          <span>One player, one pack, one mode.</span>
         </button>
         <button type="button" className="hub-tile hub-wheel" onClick={beginWheel}>
           <strong>Daily wheel</strong>
-          <span>{canSpin ? 'Free spin ready today!' : 'Already spun — come back tomorrow.'}</span>
+          <span>{canSpin ? 'One free spin available today.' : 'Already used — resets tomorrow.'}</span>
         </button>
       </div>
 
       <h3 className="shop-heading">Your games</h3>
       {myGames.length === 0 ? (
         <div className="empty-box">
-          <p>No custom games yet. Make one, then play it in Chest Quest, Cafe Rush, and more.</p>
+          <p>No custom packs yet. Create one to play across modes.</p>
           <button type="button" className="btn btn-primary" onClick={beginCreatePack}>
-            Make a game
+            Create
           </button>
         </div>
       ) : (
@@ -80,8 +80,8 @@ export function GamesHub() {
         </div>
       )}
 
-      <h3 className="shop-heading">Multiplayer modes</h3>
-      <p className="hint">Pick a mode, then choose your own game pack (or a shop pack) to play.</p>
+      <h3 className="shop-heading">Modes</h3>
+      <p className="hint">Host a mode, then pick a pack to play with.</p>
       <div className="mode-grid">
         {GAME_MODES.map((mode) => (
           <button

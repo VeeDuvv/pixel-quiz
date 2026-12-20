@@ -69,8 +69,9 @@ export type AnswerResult = Pick<
   | 'lives'
   | 'power'
   | 'pendingAction'
+  | 'pendingTarget'
   | 'lastEvent'
->
+> & { shield?: number }
 
 export function scoreForAnswer(
   modeId: GameModeId,
@@ -100,6 +101,7 @@ export function scoreForAnswer(
             lives: player.lives,
             power: player.power,
             pendingAction: 'none',
+            pendingTarget: '',
             lastEvent: loss ? `Trip! Lost ${loss} gold.` : 'Miss — no chest.',
           },
           modeState,
@@ -115,6 +117,7 @@ export function scoreForAnswer(
           lives: player.lives,
           power: player.power,
           pendingAction: 'chest',
+          pendingTarget: '',
           lastEvent: 'Pick a chest!',
         },
         modeState,
@@ -139,6 +142,7 @@ export function scoreForAnswer(
               lives: player.lives,
               power: player.power,
               pendingAction: 'none',
+              pendingTarget: '',
               lastEvent: 'Customer stormed out!',
             },
             modeState,
@@ -155,6 +159,7 @@ export function scoreForAnswer(
             lives: player.lives,
             power: player.power,
             pendingAction: 'none',
+            pendingTarget: '',
             lastEvent: 'Kitchen fumble — customers annoyed.',
           },
           modeState,
@@ -171,30 +176,32 @@ export function scoreForAnswer(
             lives: player.lives,
             power: player.power,
             pendingAction: 'none',
+            pendingTarget: '',
             lastEvent: 'No one in line — pocket tip.',
           },
           modeState,
         }
       }
-      // Serve the highest tip customer still waiting.
+      // Claim a buyer, then pick their food in the overlay.
+      const claimedIds = new Set(
+        room.players
+          .filter((p) => p.id !== player.id && p.pendingAction === 'serve' && p.pendingTarget)
+          .map((p) => p.pendingTarget),
+      )
       const sorted = [...customers].sort((a, b) => b.tip - a.tip)
-      const served = sorted[0]!
-      const tip = served.tip + Math.round(ratio * 12) + Math.min(8, player.streak * 2)
-      modeState = {
-        ...modeState,
-        customers: customers.filter((c) => c.id !== served.id),
-      }
+      const buyer = sorted.find((c) => !claimedIds.has(c.id)) ?? sorted[0]!
       return {
         player: {
-          score: player.score + tip * 10,
-          progress: player.progress + tip,
+          score: player.score + Math.round(10 + ratio * 15),
+          progress: player.progress,
           streak: player.streak + 1,
           frozen: false,
           correctTotal: nextCorrect,
           lives: player.lives,
-          power: player.power + 1,
-          pendingAction: 'none',
-          lastEvent: `Served ${served.label} for ${tip} tips!`,
+          power: player.power,
+          pendingAction: 'serve',
+          pendingTarget: buyer.id,
+          lastEvent: `${buyer.label} is waiting — grab their order!`,
         },
         modeState,
       }
@@ -211,7 +218,8 @@ export function scoreForAnswer(
             lives: player.lives,
             power: player.power,
             pendingAction: 'none',
-            lastEvent: 'Machine jammed.',
+            pendingTarget: '',
+            lastEvent: 'Oops — conveyor jammed. No parts.',
           },
           modeState,
         }
@@ -227,7 +235,8 @@ export function scoreForAnswer(
           lives: player.lives,
           power: player.power,
           pendingAction: 'upgrade',
-          lastEvent: `+${parts} parts — buy an upgrade!`,
+          pendingTarget: '',
+          lastEvent: `🔩 +${parts} parts — shop time!`,
         },
         modeState,
       }
@@ -253,9 +262,10 @@ export function scoreForAnswer(
             lives,
             power: player.power,
             pendingAction: 'none',
+            pendingTarget: '',
             lastEvent: breached.length
-              ? `Base hit! −${breached.length} HP`
-              : 'Monsters advanced…',
+              ? `🏰 Castle hit! −${breached.length} HP`
+              : '👾 Monsters crept closer…',
           },
           modeState,
         }
@@ -288,10 +298,11 @@ export function scoreForAnswer(
           lives: player.lives,
           power: player.power,
           pendingAction: kills > 0 || player.power < 5 ? 'upgrade' : 'none',
+          pendingTarget: '',
           lastEvent:
             kills > 0
-              ? `Blasted ${kills} monster${kills > 1 ? 's' : ''}!`
-              : 'Damaged the horde!',
+              ? `💥 Blasted ${kills} monster${kills > 1 ? 's' : ''}!`
+              : '💥 Hit the horde — keep firing!',
         },
         modeState,
       }
@@ -300,6 +311,25 @@ export function scoreForAnswer(
     default: {
       if (!correct) {
         const hit = 12 + Math.min(10, Math.round((1 - ratio) * 8))
+        const shield = player.shield ?? 0
+        if (shield > 0) {
+          return {
+            player: {
+              score: player.score,
+              progress: player.progress,
+              streak: 0,
+              frozen: false,
+              correctTotal: nextCorrect,
+              lives: player.lives,
+              power: player.power,
+              pendingAction: 'none',
+              pendingTarget: '',
+              lastEvent: '🛡️ Shield blocked the miss hit!',
+              shield: shield - 1,
+            },
+            modeState,
+          }
+        }
         const lives = Math.max(0, player.lives - hit)
         return {
           player: {
@@ -311,22 +341,37 @@ export function scoreForAnswer(
             lives,
             power: player.power,
             pendingAction: 'none',
-            lastEvent: lives <= 0 ? 'KO!' : `Took ${hit} damage!`,
+            pendingTarget: '',
+            lastEvent: lives <= 0 ? 'KO! You dropped!' : `💢 Miss — took ${hit} damage!`,
+            shield: 0,
           },
           modeState,
         }
       }
+      const streak = player.streak + 1
+      const earnedShield = streak > 0 && streak % 3 === 0
+      const shield = Math.min(2, (player.shield ?? 0) + (earnedShield ? 1 : 0))
+      const streakNote =
+        streak >= 5
+          ? ' Ultimate ready!'
+          : streak >= 3
+            ? ' Power hit ready!'
+            : earnedShield
+              ? ' Shield earned!'
+              : ''
       return {
         player: {
           score: player.score + Math.round(50 + ratio * 50),
           progress: player.progress,
-          streak: player.streak + 1,
+          streak,
           frozen: false,
           correctTotal: nextCorrect,
           lives: player.lives,
           power: player.power,
           pendingAction: 'attack',
-          lastEvent: 'Choose a rival to strike!',
+          pendingTarget: '',
+          lastEvent: `Pick a rival to strike!${streakNote}`,
+          shield,
         },
         modeState,
       }

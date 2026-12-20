@@ -1,0 +1,1356 @@
+{
+  "ice-pack": [
+    [
+      "seal",
+      "Seal",
+      "#8ab0c8",
+      "#3a6078",
+      "#0d2030",
+      120,
+      "common",
+      "animal",
+      "Icy harbor seal."
+    ],
+    [
+      "polar",
+      "Polar Bear",
+      "#e8f0ff",
+      "#8ab0c8",
+      "#1a2438",
+      180,
+      "uncommon",
+      "animal",
+      "Big fluffy arctic bear."
+    ],
+    [
+      "moose",
+      "Moose",
+      "#8a6a4a",
+      "#4a3020",
+      "#1a1008",
+      200,
+      "uncommon",
+      "animal",
+      "Antlered ice-woods moose."
+    ],
+    [
+      "ahare",
+      "Arctic Hare",
+      "#f4f8ff",
+      "#b0c0d8",
+      "#1a2438",
+      140,
+      "common",
+      "animal",
+      "Snow-hopping arctic hare."
+    ],
+    [
+      "puffin",
+      "Puffin",
+      "#2a3048",
+      "#ff8a4a",
+      "#f4f8ff",
+      220,
+      "uncommon",
+      "animal",
+      "Colorful cold-coast puffin."
+    ],
+    [
+      "lynx",
+      "Lynx",
+      "#c4a88a",
+      "#6a5040",
+      "#1a1008",
+      260,
+      "rare",
+      "animal",
+      "Tufted snow lynx."
+    ],
+    [
+      "ermine",
+      "Ermine",
+      "#f8f8ff",
+      "#2a2a2a",
+      "#1a1a1a",
+      300,
+      "rare",
+      "animal",
+      "Sleek winter ermine."
+    ]
+  ],
+  "ice-monster-crate": [
+    [
+      "frostbite",
+      "Frostbite",
+      "#a8e0ff",
+      "#3a78a8",
+      "#0a2030",
+      150,
+      "common",
+      "monster",
+      "Chilly bite monster."
+    ],
+    [
+      "icicle",
+      "Icicle",
+      "#d8f0ff",
+      "#5ad0ff",
+      "#1a3048",
+      160,
+      "common",
+      "monster",
+      "Sharp hanging ice spirit."
+    ],
+    [
+      "blizzard",
+      "Blizzard",
+      "#c8e8ff",
+      "#6aa8ff",
+      "#102030",
+      210,
+      "uncommon",
+      "monster",
+      "Swirling snow storm."
+    ],
+    [
+      "snowgolem",
+      "Snow Golem",
+      "#e8f4ff",
+      "#8ab0c8",
+      "#203040",
+      240,
+      "uncommon",
+      "monster",
+      "Stacked snow guardian."
+    ],
+    [
+      "chillgeist",
+      "Chillgeist",
+      "#b0d8ff",
+      "#4060a0",
+      "#e8f4ff",
+      280,
+      "rare",
+      "monster",
+      "Frozen ghost breeze."
+    ],
+    [
+      "glacier",
+      "Glacier",
+      "#7ab0d0",
+      "#2a5070",
+      "#102030",
+      360,
+      "epic",
+      "monster",
+      "Slow crushing ice mass."
+    ],
+    [
+      "freezeimp",
+      "Freeze Imp",
+      "#9ad0ff",
+      "#3060a0",
+      "#ffe066",
+      200,
+      "uncommon",
+      "monster",
+      "Tiny frost troublemaker."
+    ],
+    [
+      "iceworm",
+      "Ice Worm",
+      "#c0e0f0",
+      "#4a7088",
+      "#102030",
+      420,
+      "legendary",
+      "monster",
+      "Deep glacier worm."
+    ]
+  ],
+  "fire-pack": [
+    [
+      "tiger",
+      "Tiger",
+      "#e8913a",
+      "#2a1810",
+      "#1a1008",
+      200,
+      "uncommon",
+      "animal",
+      "Striped quiz tiger."
+    ],
+    [
+      "camel",
+      "Camel",
+      "#d4b88a",
+      "#8a7048",
+      "#2a1810",
+      140,
+      "common",
+      "animal",
+      "Desert dune camel."
+    ],
+    [
+      "scorpion",
+      "Scorpion",
+      "#c46a3a",
+      "#5a2810",
+      "#ffe066",
+      180,
+      "uncommon",
+      "animal",
+      "Stinger-ready scorpion."
+    ],
+    [
+      "lizard",
+      "Lizard",
+      "#c4a03a",
+      "#6a5020",
+      "#1a1408",
+      130,
+      "common",
+      "animal",
+      "Sun-basking lizard."
+    ],
+    [
+      "hawk",
+      "Hawk",
+      "#a07040",
+      "#4a3020",
+      "#1a1008",
+      240,
+      "rare",
+      "animal",
+      "Sharp-eyed desert hawk."
+    ],
+    [
+      "cobra",
+      "Cobra",
+      "#6a8a3a",
+      "#ffe066",
+      "#1a2010",
+      260,
+      "rare",
+      "animal",
+      "Hooded desert cobra."
+    ],
+    [
+      "salamander",
+      "Salamander",
+      "#ff6a2a",
+      "#8a2810",
+      "#2a1008",
+      300,
+      "rare",
+      "animal",
+      "Fire-loving salamander."
+    ]
+  ],
+  "fire-monster-crate": [
+    [
+      "lavaimp",
+      "Lava Imp",
+      "#ff6a2a",
+      "#8a2010",
+      "#ffe066",
+      150,
+      "common",
+      "monster",
+      "Tiny molten mischief."
+    ],
+    [
+      "magma",
+      "Magma",
+      "#c44b3c",
+      "#5a1810",
+      "#ffe066",
+      180,
+      "uncommon",
+      "monster",
+      "Bubbling magma blob."
+    ],
+    [
+      "ifrit",
+      "Ifrit",
+      "#ff8a4a",
+      "#6a2018",
+      "#ffe066",
+      320,
+      "epic",
+      "monster",
+      "Desert fire spirit."
+    ],
+    [
+      "flamewisp",
+      "Flamewisp",
+      "#ffb04a",
+      "#ff6a2a",
+      "#2a1008",
+      200,
+      "uncommon",
+      "monster",
+      "Floating ember wisp."
+    ],
+    [
+      "ashfiend",
+      "Ashfiend",
+      "#6a5048",
+      "#2a1810",
+      "#ff8a4a",
+      240,
+      "rare",
+      "monster",
+      "Smoky ash monster."
+    ],
+    [
+      "cinder",
+      "Cinder",
+      "#a05030",
+      "#ffe066",
+      "#1a1008",
+      160,
+      "common",
+      "monster",
+      "Warm cinder spark."
+    ],
+    [
+      "volcano",
+      "Volcano",
+      "#8a3030",
+      "#ff6a2a",
+      "#ffe066",
+      400,
+      "legendary",
+      "monster",
+      "Rumbling volcano head."
+    ],
+    [
+      "hellhound",
+      "Hellhound",
+      "#4a2020",
+      "#ff6a2a",
+      "#ffe066",
+      360,
+      "epic",
+      "monster",
+      "Fiery quiz hound."
+    ]
+  ],
+  "forest-crate": [
+    [
+      "raccoon",
+      "Raccoon",
+      "#8a8a98",
+      "#2a2a30",
+      "#f0f0f0",
+      150,
+      "common",
+      "animal",
+      "Bandit-masked raccoon."
+    ],
+    [
+      "squirrel",
+      "Squirrel",
+      "#c48a4a",
+      "#6a4020",
+      "#1a1008",
+      130,
+      "common",
+      "animal",
+      "Nut-hoarding squirrel."
+    ],
+    [
+      "hedgehog",
+      "Hedgehog",
+      "#a08060",
+      "#5a4030",
+      "#1a1008",
+      160,
+      "common",
+      "animal",
+      "Spiky forest hedgehog."
+    ],
+    [
+      "badger",
+      "Badger",
+      "#6a6a70",
+      "#f0e8d8",
+      "#1a1810",
+      200,
+      "uncommon",
+      "animal",
+      "Striped woodland badger."
+    ],
+    [
+      "woodpecker",
+      "Woodpecker",
+      "#c44b3c",
+      "#2a2a2a",
+      "#f0f0f0",
+      220,
+      "uncommon",
+      "animal",
+      "Tap-tap quiz bird."
+    ],
+    [
+      "fawn",
+      "Fawn",
+      "#d4b08a",
+      "#8a6040",
+      "#2a1810",
+      180,
+      "uncommon",
+      "animal",
+      "Spotted forest fawn."
+    ],
+    [
+      "chipmunk",
+      "Chipmunk",
+      "#c49860",
+      "#5a3820",
+      "#1a1008",
+      140,
+      "common",
+      "animal",
+      "Stripe-cheek chipmunk."
+    ]
+  ],
+  "bamboo-pack": [
+    [
+      "redpanda",
+      "Red Panda",
+      "#e07040",
+      "#2a1810",
+      "#1a1008",
+      220,
+      "uncommon",
+      "animal",
+      "Rust-red bamboo climber."
+    ],
+    [
+      "koala",
+      "Koala",
+      "#8a8a90",
+      "#4a4a50",
+      "#1a1a20",
+      200,
+      "uncommon",
+      "animal",
+      "Sleepy leaf muncher."
+    ],
+    [
+      "monkey",
+      "Monkey",
+      "#c4a06a",
+      "#6a5030",
+      "#1a1008",
+      160,
+      "common",
+      "animal",
+      "Cheeky bamboo monkey."
+    ],
+    [
+      "tapir",
+      "Tapir",
+      "#5a5a68",
+      "#e8e0d0",
+      "#1a1820",
+      240,
+      "rare",
+      "animal",
+      "Snouty quiet tapir."
+    ],
+    [
+      "pangolin",
+      "Pangolin",
+      "#b09060",
+      "#6a5030",
+      "#2a1810",
+      260,
+      "rare",
+      "animal",
+      "Armored scale pangolin."
+    ],
+    [
+      "civet",
+      "Civet",
+      "#8a7060",
+      "#3a2820",
+      "#f0e8d0",
+      180,
+      "uncommon",
+      "animal",
+      "Night-prowl civet."
+    ],
+    [
+      "gibbon",
+      "Gibbon",
+      "#c4a878",
+      "#5a4030",
+      "#1a1008",
+      210,
+      "uncommon",
+      "animal",
+      "Long-arm gibbon."
+    ],
+    [
+      "bamboosnake",
+      "Bamboo Snake",
+      "#6fbf6a",
+      "#3a6a30",
+      "#1a2a10",
+      280,
+      "rare",
+      "animal",
+      "Green bamboo snake."
+    ],
+    [
+      "leafling",
+      "Leafling",
+      "#7dffb3",
+      "#2a6a48",
+      "#102818",
+      300,
+      "rare",
+      "cosmo",
+      "Living bamboo leaf spirit."
+    ]
+  ],
+  "ocean-crate": [
+    [
+      "dolphin",
+      "Dolphin",
+      "#6aa8d0",
+      "#2a5070",
+      "#102030",
+      200,
+      "uncommon",
+      "animal",
+      "Splashy smart dolphin."
+    ],
+    [
+      "seahorse",
+      "Seahorse",
+      "#ff8f7a",
+      "#c45a48",
+      "#301510",
+      160,
+      "common",
+      "animal",
+      "Tiny curly seahorse."
+    ],
+    [
+      "starfish",
+      "Starfish",
+      "#ff8a6a",
+      "#c44830",
+      "#301008",
+      140,
+      "common",
+      "animal",
+      "Five-point sea star."
+    ],
+    [
+      "oceanjelly",
+      "Sea Jelly",
+      "#b388ff",
+      "#5ad0ff",
+      "#201040",
+      180,
+      "uncommon",
+      "animal",
+      "Soft drifting jelly."
+    ],
+    [
+      "sealion",
+      "Sea Lion",
+      "#6a7080",
+      "#3a4050",
+      "#f0e8d0",
+      220,
+      "uncommon",
+      "animal",
+      "Barking sea lion."
+    ]
+  ],
+  "ocean-monster-crate": [
+    [
+      "leviathan",
+      "Leviathan",
+      "#2a3a68",
+      "#5ad0ff",
+      "#ffe066",
+      480,
+      "legendary",
+      "monster",
+      "Ocean titan serpent."
+    ],
+    [
+      "siren",
+      "Siren",
+      "#6a8ac8",
+      "#ff6bcb",
+      "#1a2040",
+      320,
+      "epic",
+      "monster",
+      "Song-luring sea spirit."
+    ],
+    [
+      "shark",
+      "Shark",
+      "#6a8098",
+      "#2a3040",
+      "#f0f0f0",
+      280,
+      "rare",
+      "monster",
+      "Toothy quiz shark."
+    ],
+    [
+      "abyss",
+      "Abyss",
+      "#1a2040",
+      "#5ad0ff",
+      "#b388ff",
+      360,
+      "epic",
+      "monster",
+      "Pitch-black deep horror."
+    ],
+    [
+      "angler",
+      "Angler",
+      "#3a4058",
+      "#ffe066",
+      "#f0f0f0",
+      240,
+      "rare",
+      "monster",
+      "Lantern-lure angler."
+    ],
+    [
+      "tidegeist",
+      "Tidegeist",
+      "#4a90b0",
+      "#a8e0ff",
+      "#102030",
+      180,
+      "uncommon",
+      "monster",
+      "Rolling tide spirit."
+    ],
+    [
+      "coralrex",
+      "Coral Rex",
+      "#ff6bcb",
+      "#3aa8c9",
+      "#2a1030",
+      300,
+      "rare",
+      "monster",
+      "Living coral monster."
+    ],
+    [
+      "deepone",
+      "Deep One",
+      "#3a5070",
+      "#8fd0ff",
+      "#0a1828",
+      200,
+      "uncommon",
+      "monster",
+      "Ancient deep dweller."
+    ],
+    [
+      "whirlpool",
+      "Whirlpool",
+      "#2a68a0",
+      "#8fd0ff",
+      "#0a2030",
+      160,
+      "common",
+      "monster",
+      "Spinning water vortex."
+    ]
+  ],
+  "tropics-pack": [
+    [
+      "toucan",
+      "Toucan",
+      "#2a2a2a",
+      "#ff8a4a",
+      "#ffe066",
+      200,
+      "uncommon",
+      "animal",
+      "Huge-beak toucan."
+    ],
+    [
+      "capuchin",
+      "Capuchin",
+      "#c4a06a",
+      "#4a3020",
+      "#1a1008",
+      170,
+      "common",
+      "animal",
+      "Clever capuchin monkey."
+    ],
+    [
+      "iguana",
+      "Iguana",
+      "#3dce6a",
+      "#2a6a40",
+      "#102818",
+      160,
+      "common",
+      "animal",
+      "Spiky green iguana."
+    ],
+    [
+      "flamingo",
+      "Flamingo",
+      "#ff6bcb",
+      "#ff8a4a",
+      "#2a1020",
+      220,
+      "uncommon",
+      "animal",
+      "Pink one-leg flamingo."
+    ],
+    [
+      "sloth",
+      "Sloth",
+      "#a89070",
+      "#5a4830",
+      "#1a1408",
+      180,
+      "uncommon",
+      "animal",
+      "Slow smiling sloth."
+    ],
+    [
+      "chameleon",
+      "Chameleon",
+      "#6fbf6a",
+      "#ff6bcb",
+      "#1a2a10",
+      240,
+      "rare",
+      "animal",
+      "Color-shift chameleon."
+    ],
+    [
+      "macaw",
+      "Macaw",
+      "#3dce6a",
+      "#ff6a2a",
+      "#1a2a10",
+      260,
+      "rare",
+      "animal",
+      "Rainbow macaw."
+    ],
+    [
+      "kiwi",
+      "Kiwi",
+      "#6a5030",
+      "#c4a06a",
+      "#1a1008",
+      190,
+      "uncommon",
+      "animal",
+      "Fuzzy flightless kiwi."
+    ]
+  ],
+  "ruins-monster-crate": [
+    [
+      "sphinx",
+      "Sphinx",
+      "#c4a06a",
+      "#ffe066",
+      "#2a1810",
+      340,
+      "epic",
+      "monster",
+      "Riddle-loving sphinx."
+    ],
+    [
+      "scarab",
+      "Scarab",
+      "#3d8a5a",
+      "#ffe066",
+      "#0c2014",
+      180,
+      "uncommon",
+      "monster",
+      "Jewel desert beetle."
+    ],
+    [
+      "anubis",
+      "Anubis",
+      "#2a2a38",
+      "#ffe066",
+      "#f0c75e",
+      380,
+      "epic",
+      "monster",
+      "Jackal-headed guardian."
+    ],
+    [
+      "stonegolem",
+      "Stone Golem",
+      "#8a7a6a",
+      "#4a3a2a",
+      "#f0c75e",
+      260,
+      "rare",
+      "monster",
+      "Walking ruin stone."
+    ],
+    [
+      "djinn",
+      "Djinn",
+      "#b388ff",
+      "#ffe066",
+      "#1a1230",
+      320,
+      "epic",
+      "monster",
+      "Lamp-born wish spirit."
+    ],
+    [
+      "basilisk",
+      "Basilisk",
+      "#6a8a3a",
+      "#ffe066",
+      "#1a2010",
+      300,
+      "rare",
+      "monster",
+      "Gaze-heavy serpent."
+    ],
+    [
+      "minotaur",
+      "Minotaur",
+      "#8a6a4a",
+      "#4a3020",
+      "#1a1008",
+      280,
+      "rare",
+      "monster",
+      "Labyrinth bull monster."
+    ]
+  ],
+  "cosmo-crate": [
+    [
+      "nebula",
+      "Nebula",
+      "#b388ff",
+      "#ff6bcb",
+      "#1a1230",
+      240,
+      "rare",
+      "cosmo",
+      "Swirling space cloud."
+    ],
+    [
+      "comet",
+      "Comet",
+      "#5ad0ff",
+      "#ffe066",
+      "#0a2030",
+      200,
+      "uncommon",
+      "cosmo",
+      "Streaking quiz comet."
+    ],
+    [
+      "alien",
+      "Alien",
+      "#8dff6a",
+      "#b388ff",
+      "#102818",
+      220,
+      "uncommon",
+      "cosmo",
+      "Friendly little alien."
+    ],
+    [
+      "moonbit",
+      "Moonbit",
+      "#e8e8f8",
+      "#b388ff",
+      "#1a1230",
+      180,
+      "uncommon",
+      "cosmo",
+      "Chunk of living moon."
+    ],
+    [
+      "saturnbit",
+      "Saturnbit",
+      "#ffd24a",
+      "#b388ff",
+      "#2a1810",
+      260,
+      "rare",
+      "cosmo",
+      "Ringed planet pal."
+    ],
+    [
+      "raygun",
+      "Raygun",
+      "#5ad0ff",
+      "#ff6bcb",
+      "#0a2030",
+      300,
+      "epic",
+      "cosmo",
+      "Zappy cosmo gadget."
+    ],
+    [
+      "voidling",
+      "Voidling",
+      "#2a1a48",
+      "#b388ff",
+      "#ffe066",
+      420,
+      "legendary",
+      "cosmo",
+      "Tiny hungry void."
+    ]
+  ],
+  "halloween-crate": [
+    [
+      "vampire",
+      "Vampire",
+      "#4a2a38",
+      "#c44b3c",
+      "#f0e8d8",
+      280,
+      "rare",
+      "monster",
+      "Fanged night guest."
+    ],
+    [
+      "witchcat",
+      "Witch Cat",
+      "#4a3a68",
+      "#8dff6a",
+      "#f0c75e",
+      200,
+      "uncommon",
+      "animal",
+      "Spell-familiar cat."
+    ],
+    [
+      "zombie",
+      "Zombie",
+      "#6a8a5a",
+      "#3a4a30",
+      "#1a2010",
+      180,
+      "uncommon",
+      "monster",
+      "Slow shambling quizzer."
+    ],
+    [
+      "spider",
+      "Spider",
+      "#3a2a38",
+      "#ff6bcb",
+      "#f0c75e",
+      160,
+      "common",
+      "monster",
+      "Eight-leg web spinner."
+    ]
+  ],
+  "christmas-crate": [
+    [
+      "elf",
+      "Elf",
+      "#3dce6a",
+      "#ff6bcb",
+      "#1a2a10",
+      200,
+      "uncommon",
+      "monster",
+      "Workshop helper elf."
+    ],
+    [
+      "gingerbread",
+      "Gingerbread",
+      "#c48a4a",
+      "#ff6bcb",
+      "#2a1810",
+      180,
+      "uncommon",
+      "monster",
+      "Iced cookie friend."
+    ],
+    [
+      "nutcracker",
+      "Nutcracker",
+      "#c44b3c",
+      "#ffe066",
+      "#1a1008",
+      260,
+      "rare",
+      "monster",
+      "Toy soldier guardian."
+    ],
+    [
+      "holly",
+      "Holly",
+      "#3d8a5a",
+      "#c44b3c",
+      "#102818",
+      160,
+      "common",
+      "cosmo",
+      "Festive holly spirit."
+    ]
+  ],
+  "valentine-crate": [
+    [
+      "cupid",
+      "Cupid",
+      "#ffb0d0",
+      "#ffe066",
+      "#2a1020",
+      240,
+      "rare",
+      "monster",
+      "Tiny arrow cherub."
+    ],
+    [
+      "rosebud",
+      "Rosebud",
+      "#ff6bcb",
+      "#3dce6a",
+      "#2a1020",
+      160,
+      "common",
+      "cosmo",
+      "Blushing rose spirit."
+    ],
+    [
+      "lovecat",
+      "Love Cat",
+      "#ff8ab8",
+      "#ffe066",
+      "#2a1020",
+      200,
+      "uncommon",
+      "animal",
+      "Heart-eyed kitty."
+    ],
+    [
+      "kissfish",
+      "Kiss Fish",
+      "#ff6bcb",
+      "#5ad0ff",
+      "#2a1020",
+      180,
+      "uncommon",
+      "animal",
+      "Puckered love fish."
+    ],
+    [
+      "teddy",
+      "Teddy",
+      "#c4a06a",
+      "#ff6bcb",
+      "#2a1810",
+      220,
+      "uncommon",
+      "monster",
+      "Huggable quiz bear."
+    ],
+    [
+      "lovecard",
+      "Love Card",
+      "#ff6bcb",
+      "#ffe066",
+      "#2a1020",
+      300,
+      "rare",
+      "cosmo",
+      "Living valentine card."
+    ]
+  ],
+  "st-patrick-crate": [
+    [
+      "potogold",
+      "Pot o\u2019 Gold",
+      "#ffe066",
+      "#3dce6a",
+      "#2a1810",
+      280,
+      "rare",
+      "cosmo",
+      "Lucky gold pot."
+    ],
+    [
+      "greenfox",
+      "Green Fox",
+      "#3dce6a",
+      "#ffe066",
+      "#1a2a10",
+      200,
+      "uncommon",
+      "animal",
+      "Lucky green fox."
+    ],
+    [
+      "luckydog",
+      "Lucky Dog",
+      "#6fbf6a",
+      "#ffe066",
+      "#1a2a10",
+      180,
+      "uncommon",
+      "animal",
+      "Four-leaf pup."
+    ],
+    [
+      "clovercat",
+      "Clover Cat",
+      "#3dce6a",
+      "#ffe066",
+      "#1a2a10",
+      160,
+      "common",
+      "animal",
+      "Clover-spot cat."
+    ],
+    [
+      "rainbow",
+      "Rainbow",
+      "#ff6bcb",
+      "#5ad0ff",
+      "#1a1230",
+      320,
+      "epic",
+      "cosmo",
+      "Living lucky rainbow."
+    ],
+    [
+      "faerie",
+      "Faerie",
+      "#b388ff",
+      "#3dce6a",
+      "#1a1230",
+      240,
+      "rare",
+      "monster",
+      "Irish meadow faerie."
+    ],
+    [
+      "harp",
+      "Harp",
+      "#ffe066",
+      "#3dce6a",
+      "#2a1810",
+      220,
+      "uncommon",
+      "cosmo",
+      "Singing lucky harp."
+    ],
+    [
+      "emerald",
+      "Emerald",
+      "#2a9a5a",
+      "#ffe066",
+      "#102818",
+      360,
+      "epic",
+      "cosmo",
+      "Glowing emerald gem."
+    ]
+  ],
+  "easter-crate": [
+    [
+      "eggbird",
+      "Egg Bird",
+      "#ffe066",
+      "#ff6bcb",
+      "#2a1810",
+      180,
+      "uncommon",
+      "animal",
+      "Bird hatched from dye."
+    ],
+    [
+      "tulip",
+      "Tulip",
+      "#ff6bcb",
+      "#3dce6a",
+      "#2a1020",
+      150,
+      "common",
+      "cosmo",
+      "Spring tulip spirit."
+    ],
+    [
+      "springlamb",
+      "Spring Lamb",
+      "#f8f4e8",
+      "#ff6bcb",
+      "#2a1810",
+      200,
+      "uncommon",
+      "animal",
+      "Soft spring lamb."
+    ],
+    [
+      "basket",
+      "Basket",
+      "#c4a06a",
+      "#ffe066",
+      "#2a1810",
+      160,
+      "common",
+      "monster",
+      "Egg-filled basket."
+    ],
+    [
+      "pastelpup",
+      "Pastel Pup",
+      "#b0d0ff",
+      "#ffb0d0",
+      "#1a2040",
+      220,
+      "uncommon",
+      "animal",
+      "Pastel spring puppy."
+    ],
+    [
+      "bunnykin",
+      "Bunnykin",
+      "#f0d8c8",
+      "#3dce6a",
+      "#2a1810",
+      190,
+      "uncommon",
+      "animal",
+      "Tiny easter hopper."
+    ],
+    [
+      "daffodil",
+      "Daffodil",
+      "#ffe066",
+      "#3dce6a",
+      "#2a1810",
+      170,
+      "common",
+      "cosmo",
+      "Sunny daffodil face."
+    ],
+    [
+      "hopfrog",
+      "Hop Frog",
+      "#6fbf6a",
+      "#ffe066",
+      "#1a2a10",
+      240,
+      "rare",
+      "animal",
+      "Easter lily frog."
+    ]
+  ],
+  "summer-crate": [
+    [
+      "icecream",
+      "Ice Cream",
+      "#ffb0d0",
+      "#5ad0ff",
+      "#2a1020",
+      180,
+      "uncommon",
+      "cosmo",
+      "Melty summer scoop."
+    ],
+    [
+      "palmsnail",
+      "Palm Snail",
+      "#6fbf6a",
+      "#c4a06a",
+      "#1a2a10",
+      150,
+      "common",
+      "animal",
+      "Tropical palm snail."
+    ],
+    [
+      "surfseal",
+      "Surf Seal",
+      "#8ab0c8",
+      "#ff8a4a",
+      "#0d2030",
+      200,
+      "uncommon",
+      "animal",
+      "Wave-riding seal."
+    ],
+    [
+      "watermelon",
+      "Watermelon",
+      "#3dce6a",
+      "#ff6bcb",
+      "#1a2a10",
+      160,
+      "common",
+      "cosmo",
+      "Juicy summer slice."
+    ],
+    [
+      "seashell",
+      "Seashell",
+      "#ffb0d0",
+      "#5ad0ff",
+      "#2a1020",
+      140,
+      "common",
+      "cosmo",
+      "Singing seashell."
+    ],
+    [
+      "beachball",
+      "Beach Ball",
+      "#ff8a4a",
+      "#5ad0ff",
+      "#2a1810",
+      170,
+      "common",
+      "cosmo",
+      "Bouncy beach ball."
+    ],
+    [
+      "mango",
+      "Mango",
+      "#ffb04a",
+      "#3dce6a",
+      "#2a1810",
+      190,
+      "uncommon",
+      "cosmo",
+      "Sunny mango pal."
+    ],
+    [
+      "tropicfish",
+      "Tropic Fish",
+      "#5ad0ff",
+      "#ff6bcb",
+      "#0a2030",
+      240,
+      "rare",
+      "animal",
+      "Bright summer fish."
+    ]
+  ]
+}

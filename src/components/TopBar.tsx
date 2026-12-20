@@ -23,7 +23,15 @@ export function TopBar() {
 
   return (
     <header className="top-bar">
-      <button type="button" className="top-bar-brand text-btn" onClick={goHome}>
+      <button
+        type="button"
+        className="top-bar-brand text-btn"
+        onClick={() => {
+          // Leaving mid-match via the brand still finishes so rewards pay out.
+          if (phase === 'playing') quitGame()
+          else goHome()
+        }}
+      >
         <span className="top-dot" aria-hidden />
         <span>Quest Quiz</span>
       </button>
@@ -61,11 +69,11 @@ export function TopBar() {
                 </button>
               </>
             ) : null}
+            <span className="points-pill" title="Lifetime points from finishing games">
+              {inventory?.points ?? 0} pts
+            </span>
             <span className="coin-pill" title="Coins">
               {inventory?.coins ?? 0}c
-            </span>
-            <span className="points-pill" title="Lifetime points">
-              {inventory?.points ?? 0} pts
             </span>
             <span className="top-user">
               <strong>{user.username}</strong>

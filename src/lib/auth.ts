@@ -110,6 +110,36 @@ export async function logIn(
   return { ok: true, user }
 }
 
+/** Local-only reset — no email. Sets a new password for an existing username. */
+export async function resetPassword(
+  usernameRaw: string,
+  newPassword: string,
+): Promise<{ ok: true; user: SessionUser } | { ok: false; error: string }> {
+  const username = usernameRaw.trim()
+  if (!username) return { ok: false, error: 'Enter your username.' }
+  const passwordError = validatePassword(newPassword)
+  if (passwordError) return { ok: false, error: passwordError }
+
+  const accounts = readAccounts()
+  const index = accounts.findIndex(
+    (a) => normalizeUsername(a.username) === normalizeUsername(username),
+  )
+  if (index < 0) return { ok: false, error: 'No account found with that username.' }
+
+  const account = accounts[index]!
+  const next: Account = {
+    ...account,
+    passwordHash: await hashPassword(newPassword),
+  }
+  const updated = [...accounts]
+  updated[index] = next
+  writeAccounts(updated)
+
+  const user = { id: next.id, username: next.username }
+  localStorage.setItem(SESSION_KEY, JSON.stringify(user))
+  return { ok: true, user }
+}
+
 export function logOut() {
   localStorage.removeItem(SESSION_KEY)
 }

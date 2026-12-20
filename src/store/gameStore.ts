@@ -18,9 +18,16 @@ import {
   hasPendingActions,
   tickFactoryProduction,
 } from '../lib/modeActions'
-import { emptyModeState, refreshCafeCustomers, spawnTowerWave } from '../lib/modeWorld'
+import {
+  createOfflineArenaRivals,
+  emptyModeState,
+  isLiveQuizPlayer,
+  refreshCafeCustomers,
+  spawnTowerWave,
+} from '../lib/modeWorld'
 import { resolvePack, resolveRoomPack } from '../lib/packs'
 import { isCorrectChoice } from '../lib/questions'
+import { gameRewards, rankPlayers } from '../lib/results'
 import {
   challengeBonusFor,
   challengeEveryFor,
@@ -43,6 +50,8 @@ import type {
   SyncMessage,
 } from '../types'
 
+export type MatchReward = { points: number; coins: number }
+
 interface GameStore {
   phase: GamePhase
   selfId: string
@@ -55,6 +64,8 @@ interface GameStore {
   selectedPackId: string
   selectedModeId: GameModeId
   lastFeedback: 'correct' | 'wrong' | null
+  /** Points + coins granted for the match that just ended (shown on Results). */
+  lastMatchReward: MatchReward | null
   unsub: (() => void) | null
 
   setJoinCode: (code: string) => void
@@ -83,7 +94,12 @@ interface GameStore {
   completeChallenge: (success: boolean) => void
   quitGame: () => void
   leaveRoom: () => void
+  /** Safety net if Results opens without a payout already applied. */
+  ensureMatchReward: () => void
 }
+
+/** Prevent double-pay if finish is triggered twice for the same match end. */
+let paidRewardKey = ''
 
 function sortedPlayers(players: Player[], modeId?: GameModeId) {
   const mode = modeId ? normalizeModeId(modeId) : null
@@ -117,7 +133,9 @@ function freshPlayer(id: string, name: string, critter: CritterId, modeId?: Game
     lives: mode ? startLivesFor(mode) : 0,
     power: mode ? startPowerFor(mode) : 0,
     pendingAction: 'none',
+    pendingTarget: '',
     lastEvent: '',
+    shield: 0,
   }
 }
 
@@ -129,7 +147,9 @@ function normalizePlayer(p: Player, modeId: GameModeId): Player {
     lives: p.lives ?? startLivesFor(modeId),
     power: p.power ?? startPowerFor(modeId),
     pendingAction: p.pendingAction ?? 'none',
+    pendingTarget: p.pendingTarget ?? '',
     lastEvent: p.lastEvent ?? '',
+    shield: p.shield ?? 0,
   }
 }
 
@@ -140,8 +160,16 @@ function matchFinished(room: RoomState): boolean {
 
   if (mode === 'arena-brawl') {
     const alive = room.players.filter((p) => (p.lives ?? 0) > 0)
-    if (room.solo && alive.length === 0) return true
-    if (!room.solo && room.players.length > 1 && alive.length <= 1) return true
+    if (room.solo) {
+      const humanAlive = alive.some((p) => isLiveQuizPlayer(p))
+      const rivals = room.players.filter((p) => p.offline)
+      const rivalsAlive = rivals.some((p) => (p.lives ?? 0) > 0)
+      // Solo ends when you drop, or when every offline rival is KO'd.
+      if (!humanAlive) return true
+      if (rivals.length > 0 && !rivalsAlive) return true
+    } else if (room.players.length > 1 && alive.length <= 1) {
+      return true
+    }
   }
 
   if (mode === 'tower-guard') {
@@ -168,6 +196,62 @@ function requireUser() {
   return user
 }
 
+function computeMatchReward(room: RoomState, selfId: string): MatchReward | null {
+  const me = room.players.find((p) => p.id === selfId)
+  if (!me) return null
+
+  const ranking = rankPlayers(room)
+  const myRank = ranking.findIndex((p) => p.id === selfId)
+  const rounds = Math.max(1, room.round)
+  const isMulti = !room.solo && room.players.filter((p) => !p.offline).length > 1
+  const mode = normalizeModeId(room.modeId)
+  const arenaSolo =
+    Boolean(room.solo) &&
+    mode === 'arena-brawl' &&
+    room.players.some((p) => p.offline)
+  const arenaWon =
+    arenaSolo &&
+    (me.lives ?? 0) > 0 &&
+    room.players.filter((p) => p.offline).every((p) => p.lives <= 0)
+  const arenaLost = arenaSolo && (me.lives ?? 0) <= 0
+
+  const base = gameRewards({
+    rank: myRank < 0 ? ranking.length : myRank,
+    playerCount: room.players.length,
+    correctTotal: me.correctTotal ?? 0,
+    rounds,
+    multiplayer: isMulti,
+    won: (isMulti && myRank === 0) || arenaWon,
+  })
+
+  return {
+    points: base.points + (arenaWon ? 40 : arenaLost ? 10 : 0),
+    coins: base.coins + (arenaWon ? 25 : arenaLost ? 5 : 0),
+  }
+}
+
+/** Pay points + coins as soon as a match ends (not only when Results mounts). */
+function grantMatchReward(room: RoomState) {
+  const { selfId } = useGameStore.getState()
+  const user = useAuthStore.getState().user
+  const reward = computeMatchReward(room, selfId)
+  if (!reward) {
+    useGameStore.setState({ lastMatchReward: null })
+    return
+  }
+
+  // Always show the payout on Results, even if inventory grant fails.
+  useGameStore.setState({ lastMatchReward: reward })
+
+  if (!user) return
+
+  const key = `${room.code}|${room.modeId}|${room.round}|${selfId}|${reward.points}|${reward.coins}`
+  if (paidRewardKey === key) return
+  paidRewardKey = key
+
+  useInventoryStore.getState().awardMatchReward(reward)
+}
+
 function finishRoom(room: RoomState, isSolo: boolean) {
   const finished: RoomState = {
     ...room,
@@ -177,6 +261,7 @@ function finishRoom(room: RoomState, isSolo: boolean) {
     players: sortedPlayers(room.players, room.modeId).map((p) => ({
       ...p,
       pendingAction: 'none',
+      pendingTarget: '',
     })),
   }
   if (!isSolo) {
@@ -184,6 +269,7 @@ function finishRoom(room: RoomState, isSolo: boolean) {
     publish(finished.code, { type: 'finish' })
   }
   useGameStore.setState({ room: finished, phase: 'results' })
+  grantMatchReward(finished)
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -198,6 +284,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   selectedPackId: 'harbor-trivia',
   selectedModeId: 'chest-quest',
   lastFeedback: null,
+  lastMatchReward: null,
   unsub: null,
 
   setJoinCode: (code) => set({ joinCode: normalizeCode(code) }),
@@ -214,6 +301,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       isSolo: false,
       room: null,
       lastFeedback: null,
+      lastMatchReward: null,
       joinCode: '',
       joinName: '',
     })
@@ -361,6 +449,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     unsub?.()
 
     const questionEndsAt = Date.now() + QUESTION_MS
+    const you = freshPlayer(selfId, name, critter, modeId)
     const room: RoomState = {
       code: 'SOLO',
       hostId: user.id,
@@ -369,7 +458,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
       modeId,
       solo: true,
       phase: 'playing',
-      players: [freshPlayer(selfId, name, critter, modeId)],
+      players:
+        modeId === 'arena-brawl'
+          ? [you, ...createOfflineArenaRivals(3)]
+          : [you],
       questionIndex: 0,
       questionEndsAt,
       round: 1,
@@ -478,6 +570,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         lives,
         power,
         pendingAction: 'none',
+        pendingTarget: '',
         lastEvent: '',
       })),
     }
@@ -607,8 +700,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (room.challenge) return
 
     const mode = normalizeModeId(room.modeId)
-    const activePlayers = room.players.filter((p) => !isEliminated(mode, p))
-    const pool = activePlayers.length ? activePlayers : room.players
+    const activePlayers = room.players.filter(
+      (p) => isLiveQuizPlayer(p) && !isEliminated(mode, p),
+    )
+    const humans = room.players.filter(isLiveQuizPlayer)
+    const pool = activePlayers.length ? activePlayers : humans
     const allAnswered = pool.length > 0 && pool.every((p) => p.answeredThisRound)
     const timeUp = room.questionEndsAt != null && Date.now() >= room.questionEndsAt - 50
     const pending = hasPendingActions(room.players)
@@ -619,7 +715,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     // Clear any stuck pending actions for players who didn't finish picks in time.
     let players = room.players.map((p) =>
       p.pendingAction !== 'none'
-        ? { ...p, pendingAction: 'none' as const, lastEvent: p.lastEvent || 'Timed out.' }
+        ? {
+            ...p,
+            pendingAction: 'none' as const,
+            pendingTarget: '',
+            lastEvent: p.lastEvent || 'Timed out.',
+          }
         : p,
     )
 
@@ -694,7 +795,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       modeState,
       players: players.map((p) => ({
         ...p,
-        answeredThisRound: false,
+        // Offline rivals never answer — keep them marked done each round.
+        answeredThisRound: Boolean(p.offline),
         lastCorrect: null,
       })),
     }
@@ -703,7 +805,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   quitGame: () => {
+    const { room, isSolo, phase } = get()
+    // Mid-match finish still lands on Results so you get points + coins.
+    if (room && phase === 'playing') {
+      finishRoom(room, Boolean(isSolo || room.solo))
+      return
+    }
     get().goHome()
+  },
+
+  ensureMatchReward: () => {
+    const { room, phase, lastMatchReward } = get()
+    if (phase !== 'results' || !room || lastMatchReward) return
+    grantMatchReward(room)
   },
 
   leaveRoom: () => {
@@ -914,6 +1028,7 @@ function handleMessage(message: SyncMessage, asHost: boolean) {
               lives,
               power,
               pendingAction: 'none',
+              pendingTarget: '',
               lastEvent: '',
             })),
           },
@@ -944,17 +1059,18 @@ function handleMessage(message: SyncMessage, asHost: boolean) {
       break
     case 'finish':
       if (asHost) break
-      useGameStore.setState((s) => ({
-        phase: 'results',
-        room: s.room
-          ? {
-              ...s.room,
-              phase: 'results',
-              questionEndsAt: null,
-              players: sortedPlayers(s.room.players, s.room.modeId),
-            }
-          : s.room,
-      }))
+      {
+        const prev = useGameStore.getState().room
+        if (!prev) break
+        const finished: RoomState = {
+          ...prev,
+          phase: 'results',
+          questionEndsAt: null,
+          players: sortedPlayers(prev.players, prev.modeId),
+        }
+        useGameStore.setState({ phase: 'results', room: finished })
+        grantMatchReward(finished)
+      }
       break
     default:
       break

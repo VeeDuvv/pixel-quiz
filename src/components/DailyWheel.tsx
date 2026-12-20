@@ -3,6 +3,17 @@ import { WHEEL_PRIZES } from '../data/wheel'
 import { useInventoryStore } from '../store/inventoryStore'
 import { useGameStore } from '../store/gameStore'
 
+const WHEEL_COLORS = [
+  '#ff6b6b',
+  '#ffe066',
+  '#7dffb3',
+  '#5ad0ff',
+  '#b388ff',
+  '#ff8a4a',
+  '#ff6bcb',
+  '#f0c75e',
+]
+
 export function DailyWheel() {
   const goHome = useGameStore((s) => s.goHome)
   const beginGames = useGameStore((s) => s.beginGames)
@@ -18,6 +29,15 @@ export function DailyWheel() {
   const canSpin = canSpinWheel()
   const slices = useMemo(() => WHEEL_PRIZES, [])
   const sliceAngle = 360 / slices.length
+  const discBackground = useMemo(() => {
+    const stops = slices.map((_, i) => {
+      const start = i * sliceAngle
+      const end = (i + 1) * sliceAngle
+      const color = WHEEL_COLORS[i % WHEEL_COLORS.length]!
+      return `${color} ${start}deg ${end}deg`
+    })
+    return `conic-gradient(from -90deg, ${stops.join(', ')})`
+  }, [slices, sliceAngle])
 
   const onSpin = () => {
     if (spinning) return
@@ -58,20 +78,18 @@ export function DailyWheel() {
         <div className="wheel-pointer" aria-hidden />
         <div
           className={`wheel-disc ${spinning ? 'is-spinning' : ''}`}
-          style={{ transform: `rotate(${rotation}deg)` }}
+          style={{ transform: `rotate(${rotation}deg)`, background: discBackground }}
         >
           {slices.map((prize, i) => (
             <div
               key={`${prize.label}-${i}`}
               className="wheel-slice"
-              style={{
-                transform: `rotate(${i * sliceAngle}deg)`,
-                background: i % 2 === 0 ? '#f0c75e' : '#e07a3a',
-              }}
+              style={{ transform: `rotate(${i * sliceAngle}deg)` }}
             >
               <span style={{ transform: `rotate(${sliceAngle / 2}deg)` }}>{prize.label}</span>
             </div>
           ))}
+          <div className="wheel-hub" aria-hidden />
         </div>
       </div>
 

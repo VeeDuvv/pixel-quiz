@@ -3,12 +3,13 @@ import {
   loadSession,
   logIn as authLogIn,
   logOut as authLogOut,
+  resetPassword as authResetPassword,
   signUp as authSignUp,
   type SessionUser,
 } from '../lib/auth'
 import { useInventoryStore } from './inventoryStore'
 
-export type AuthMode = 'login' | 'signup'
+export type AuthMode = 'login' | 'signup' | 'reset'
 
 interface AuthStore {
   user: SessionUser | null
@@ -21,6 +22,7 @@ interface AuthStore {
   setAuthMode: (mode: AuthMode) => void
   signUp: (username: string, password: string) => Promise<boolean>
   logIn: (username: string, password: string) => Promise<boolean>
+  resetPassword: (username: string, password: string) => Promise<boolean>
   logOut: () => void
 }
 
@@ -53,6 +55,18 @@ export const useAuthStore = create<AuthStore>((set) => ({
   logIn: async (username, password) => {
     set({ authBusy: true, authError: null })
     const result = await authLogIn(username, password)
+    if (!result.ok) {
+      set({ authBusy: false, authError: result.error })
+      return false
+    }
+    useInventoryStore.getState().hydrate(result.user.id)
+    set({ user: result.user, authBusy: false, authOpen: false, authError: null })
+    return true
+  },
+
+  resetPassword: async (username, password) => {
+    set({ authBusy: true, authError: null })
+    const result = await authResetPassword(username, password)
     if (!result.ok) {
       set({ authBusy: false, authError: result.error })
       return false

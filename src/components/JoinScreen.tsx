@@ -20,7 +20,11 @@ export function JoinScreen() {
   const goHome = useGameStore((s) => s.goHome)
   const ownsCritter = useInventoryStore((s) => s.ownsCritter)
   const [error, setError] = useState<string | null>(null)
-  const [scanned, setScanned] = useState(false)
+  const [scanned, setScanned] = useState(() => Boolean(joinCode))
+
+  useEffect(() => {
+    if (joinCode) setScanned(true)
+  }, [joinCode])
 
   useEffect(() => {
     const fromUrl = readJoinCodeFromLocation()
@@ -81,7 +85,7 @@ export function JoinScreen() {
       ) : (
         <div className="qr-scanned-banner">
           <p>
-            QR locked in <strong>✓ Ready to join</strong>
+            Code <strong>{joinCode}</strong> · ✓ Ready to join
           </p>
           <button
             type="button"

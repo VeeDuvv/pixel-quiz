@@ -5,7 +5,7 @@ export const GAME_MODES: GameMode[] = [
     id: 'chest-quest',
     title: 'Chest Quest',
     blurb:
-      'Answer right, then pick a mystery chest. Grab gold, steal from rivals — or hit a bomb. Most gold wins.',
+      'Correct answers unlock a chest. Gold, charms, shields, steals — or a bomb. Highest gold wins.',
     tag: 'loot',
     accent: '#ffd24a',
   },
@@ -13,7 +13,7 @@ export const GAME_MODES: GameMode[] = [
     id: 'cafe-rush',
     title: 'Cafe Rush',
     blurb:
-      'Run a busy cafe. Correct answers serve waiting customers for tips. Miss and they storm out angry.',
+      'Correct answers let you serve the order on screen. Match the dish for tips. Misses cost you.',
     tag: 'serve',
     accent: '#ff8a4a',
   },
@@ -21,7 +21,7 @@ export const GAME_MODES: GameMode[] = [
     id: 'gear-factory',
     title: 'Gear Factory',
     blurb:
-      'Earn parts with right answers, then buy workers and machines. Your factory keeps producing between rounds.',
+      'Earn parts from the quiz, upgrade machines, and let production run between rounds. Most parts wins.',
     tag: 'build',
     accent: '#7dffb3',
   },
@@ -29,7 +29,7 @@ export const GAME_MODES: GameMode[] = [
     id: 'tower-guard',
     title: 'Tower Guard',
     blurb:
-      'Monsters march on your base. Answer right to blast them or build towers. Wrong answers let them advance.',
+      'Hold the wall as monsters advance. Correct answers deal damage; upgrades raise firepower. Most kills wins.',
     tag: 'defend',
     accent: '#5ad0ff',
   },
@@ -37,7 +37,7 @@ export const GAME_MODES: GameMode[] = [
     id: 'arena-brawl',
     title: 'Arena Brawl',
     blurb:
-      'Fight with quiz power. Correct answers let you strike a rival. Miss and you take the hit. Last fighter standing wins.',
+      'Correct answers fuel attacks, streaks, and shields. Solo mode includes offline rivals. Last standing wins.',
     tag: 'fight',
     accent: '#ff6bcb',
   },

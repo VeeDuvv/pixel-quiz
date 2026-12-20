@@ -26,7 +26,7 @@ export function rankByAccuracy(room: RoomState): Player[] {
   })
 }
 
-/** Coins + points for finishing any match. */
+/** Points + coins earned for finishing any match. */
 export function gameRewards(opts: {
   rank: number
   playerCount: number
@@ -34,24 +34,26 @@ export function gameRewards(opts: {
   rounds: number
   multiplayer: boolean
   won: boolean
-}): { coins: number; points: number } {
-  const accuracy = opts.correctTotal / Math.max(1, opts.rounds)
-  const playPoints = 30 + Math.round(accuracy * 40) + opts.correctTotal * 2
-  const playCoins = 35 + Math.round(accuracy * 45) + opts.correctTotal
+}): { points: number; coins: number } {
+  const rounds = Math.max(1, opts.rounds)
+  const accuracy = opts.correctTotal / rounds
+  // Base finish payout — always something for completing a run
+  let points = 40 + Math.round(accuracy * 50) + opts.correctTotal * 6
+  let coins = 18 + Math.round(accuracy * 22) + opts.correctTotal * 2
 
-  if (!opts.multiplayer) {
-    return {
-      coins: playCoins,
-      points: playPoints,
-    }
+  if (opts.multiplayer) {
+    const placeBonus =
+      opts.rank === 0 ? 60 : opts.rank === 1 ? 35 : opts.rank === 2 ? 18 : 8
+    const winBonus = opts.won ? 30 : 0
+    points += placeBonus + winBonus
+    coins += Math.round(placeBonus * 0.45) + (opts.won ? 12 : 0)
+  } else if (opts.won) {
+    points += 35
+    coins += 15
   }
 
-  const placeBonus =
-    opts.rank === 0 ? 80 : opts.rank === 1 ? 45 : opts.rank === 2 ? 25 : 10
-  const winBonus = opts.won ? 40 : 0
-
   return {
-    coins: playCoins + placeBonus + winBonus,
-    points: playPoints + placeBonus + winBonus,
+    points: Math.max(25, points),
+    coins: Math.max(10, coins),
   }
 }

@@ -18,28 +18,28 @@ export function Home() {
       <div className="home-pier" aria-hidden />
 
       <div className="home-content">
-        <p className="eyebrow">party quiz</p>
+        <p className="eyebrow">classroom · party · practice</p>
         <h1 className="title-mark">Quest Quiz</h1>
         <p className="lede">
-          Make your own quiz, then play unique modes — open chests, run a cafe, build a factory, defend towers, or brawl in the arena!
+          Write a quiz once. Play it in modes built around chests, cafes, factories, towers, and arena fights.
         </p>
         <div className="cta-row">
           <button type="button" className="btn btn-ghost" onClick={beginJoin}>
-            Scan QR to join
+            Join with QR
           </button>
           {user ? (
             <>
               <button type="button" className="btn btn-primary" onClick={beginGames}>
-                Play hub
+                Play
               </button>
               <button type="button" className="btn btn-ghost" onClick={beginCreatePack}>
-                Make a game
+                Create
               </button>
               <button type="button" className="btn btn-ghost" onClick={beginWheel}>
-                Daily wheel
+                Wheel
               </button>
               <button type="button" className="btn btn-ghost" onClick={beginCollection}>
-                My characters
+                Characters
               </button>
               <button type="button" className="btn btn-ghost" onClick={beginShop}>
                 Shop
@@ -47,14 +47,14 @@ export function Home() {
             </>
           ) : (
             <button type="button" className="btn btn-primary" onClick={() => openAuth('signup')}>
-              Sign up free
+              Sign up
             </button>
           )}
         </div>
         <p className="hint">
           {user
-            ? `Hi ${user.username}! Create a quiz, then play it solo or host a mode.`
-            : 'Accounts can create games, play solo, and spin the daily wheel.'}
+            ? `Signed in as ${user.username}`
+            : 'Sign in to create quizzes, play solo, and collect characters.'}
         </p>
       </div>
     </section>

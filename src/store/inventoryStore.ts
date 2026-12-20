@@ -11,7 +11,7 @@ import {
   getLootPack,
   isSeasonActive,
   isSeasonalOnly,
-  rollLoot,
+  rollPackLoot,
 } from '../data/lootPacks'
 import { FREE_PACK_IDS, QUIZ_PACKS } from '../data/quizzes'
 import { pickWeightedPrize, todayKey, type WheelPrize } from '../data/wheel'
@@ -20,7 +20,7 @@ import { loadSession } from '../lib/auth'
 
 export interface UserInventory {
   coins: number
-  /** Lifetime quiz points earned from playing matches */
+  /** Lifetime score from finishing games */
   points: number
   ownedPackIds: string[]
   ownedCritterIds: CritterId[]
@@ -35,7 +35,7 @@ export type LootOpenResult = {
   label: string
 }
 
-const START_COINS = 500
+const START_COINS = 200
 const STORAGE_KEY = 'pixel-quiz-inventory'
 
 function countsFromOwned(owned: CritterId[]): Partial<Record<CritterId, number>> {
@@ -90,14 +90,19 @@ function loadForUser(userId: string): UserInventory {
   for (const id of ownedCritterIds) {
     critterCounts[id] = Math.max(1, critterCounts[id] ?? 1)
   }
-  return {
+  const next: UserInventory = {
     coins: existing.coins ?? START_COINS,
-    points: existing.points ?? 0,
+    points: Math.max(0, existing.points ?? 0),
     ownedPackIds: Array.from(new Set([...FREE_PACK_IDS, ...(existing.ownedPackIds ?? [])])),
     ownedCritterIds,
     critterCounts,
     lastWheelDate: existing.lastWheelDate ?? null,
   }
+  if (existing.points == null) {
+    all[userId] = next
+    writeAll(all)
+  }
+  return next
 }
 
 function persist(userId: string, inventory: UserInventory) {
@@ -158,7 +163,8 @@ interface InventoryStore {
     amount: number,
   ) => { ok: true; results: LootOpenResult[] } | { ok: false; error: string }
   awardCoins: (amount: number) => void
-  awardPoints: (amount: number) => void
+  /** Award finish rewards (points + coins) after a match. */
+  awardMatchReward: (reward: { points: number; coins: number }) => void
   grantCritter: (critterId: CritterId) => boolean
   ownsPack: (packId: string) => boolean
   ownsCritter: (critterId: CritterId) => boolean
@@ -334,7 +340,7 @@ export const useInventoryStore = create<InventoryStore>((set, get) => ({
     let next: UserInventory = { ...inv, coins: inv.coins - totalCost }
     const results: LootOpenResult[] = []
     for (let i = 0; i < count; i++) {
-      const pulled = rollLoot(loot.pool)
+      const pulled = rollPackLoot(loot.pool)
       const critter = getCritter(pulled)
       const added = addCritterCopy(next, pulled)
       next = added.next
@@ -365,11 +371,19 @@ export const useInventoryStore = create<InventoryStore>((set, get) => ({
     set({ inventory: next })
   },
 
-  awardPoints: (amount) => {
+  awardMatchReward: (reward) => {
     const user = loadSession()
-    const inv = get().inventory
-    if (!user || !inv || amount <= 0) return
-    const next = { ...inv, points: (inv.points ?? 0) + amount }
+    if (!user) return
+    // Reload from disk if store inventory is missing (avoids silent no-op).
+    const inv = get().inventory ?? loadForUser(user.id)
+    const points = Math.max(0, Math.round(reward.points))
+    const coins = Math.max(0, Math.round(reward.coins))
+    if (points <= 0 && coins <= 0) return
+    const next: UserInventory = {
+      ...inv,
+      points: Math.max(0, inv.points ?? 0) + points,
+      coins: Math.max(0, inv.coins ?? 0) + coins,
+    }
     persist(user.id, next)
     set({ inventory: next })
   },

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getMode, normalizeModeId } from '../data/modes'
 import { choiceKey } from '../lib/customPacks'
 import { hasPendingActions } from '../lib/modeActions'
+import { isLiveQuizPlayer } from '../lib/modeWorld'
 import { resolveRoomPack } from '../lib/packs'
 import { isCorrectChoice } from '../lib/questions'
 import {
@@ -59,10 +60,12 @@ export function RaceGame() {
     if (!room || !isHost || room.phase !== 'playing' || room.challenge) return
     if (hasPendingActions(room.players)) return
     const mode = normalizeModeId(room.modeId)
-    const active = room.players.filter((p) =>
-      mode === 'arena-brawl' || mode === 'tower-guard' ? (p.lives ?? 0) > 0 : true,
-    )
-    const pool = active.length ? active : room.players
+    const active = room.players.filter((p) => {
+      if (!isLiveQuizPlayer(p)) return false
+      return mode === 'arena-brawl' || mode === 'tower-guard' ? (p.lives ?? 0) > 0 : true
+    })
+    const humans = room.players.filter(isLiveQuizPlayer)
+    const pool = active.length ? active : humans
     const allAnswered = pool.length > 0 && pool.every((p) => p.answeredThisRound)
     if (!allAnswered) return
     const timer = window.setTimeout(() => advanceIfHost(), 900)
@@ -111,7 +114,8 @@ export function RaceGame() {
   const timerPct = (remainingMs / QUESTION_MS) * 100
   const showReveal =
     remainingMs === 0 ||
-    ((isHost || isSolo) && room.players.every((p) => p.answeredThisRound))
+    ((isHost || isSolo) &&
+      room.players.filter(isLiveQuizPlayer).every((p) => p.answeredThisRound))
 
   const every = challengeEveryFor(room.modeId)
   const correctTotal = me?.correctTotal ?? 0
@@ -223,6 +227,7 @@ export function RaceGame() {
           modeId={room.modeId}
           me={me}
           rivals={room.players.filter((p) => p.id !== selfId)}
+          customers={room.modeState?.customers ?? []}
           onAction={submitModeAction}
         />
       ) : null}
